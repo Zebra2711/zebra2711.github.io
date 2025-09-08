@@ -545,12 +545,12 @@ class StatDisplayer {
       1,
     );
     html += this._formatStat(
-      "Anomaly Mastery",
+      "Anomaly Proficiency",
       stats.element_mystery.battle,
       baseStats.element_mystery.base,
     );
     html += this._formatStat(
-      "Anomaly Proficiency",
+        "Anomaly Mastery",
       stats.element_abnormal_power.battle,
       baseStats.element_abnormal_power.base,
     );
