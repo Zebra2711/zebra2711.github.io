@@ -265,6 +265,10 @@ const dicsPropertyTypeId = {
   Physic: 31503,
 };
 
+const id_to_prop = Object.fromEntries(
+  Object.entries(dicsPropertyTypeId).map(([k, v]) => [v, k]),
+);
+
 const dicsPropertyType = {
   11103: [1, 550, 112],
   11102: [7, 750, 300],

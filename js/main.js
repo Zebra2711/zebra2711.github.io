@@ -239,7 +239,7 @@ function autoApplyAllTabConfig() {
       other.push(randomProp);
     }
 
-    // Assign levels: first preferred sub-property gets 6, others get 1
+    // Assign levels: first preferred sub-property gets 6, others get 1 (default)
     let levels = {};
     if (other.length >= 4) {
       const temp = subProps.filter((p) => other.includes(p));
@@ -285,9 +285,9 @@ function autoApplyAllTabConfig() {
   if (outputText) {
     let outputLines = [];
     outputLines.push(`Main Props: ${mainPropMap.join(", ")}`);
-    outputLines.push(`Sub Props: ${subProps.join(", ")}`);
+    outputLines.push(`Sub Props prefer: ${subProps.join(", ")}`);
     outputLines.push(`X = [${P.join(", ")}]`);
-    outputLines.push(`P_max = ${P_max}`);
+    outputLines.push(`Max totalSub = ${P_max}`);
     discSubProperties.forEach((subs, slot) => {
       const main = mainPropMap[slot];
       const subLabels = subs.map(([prop, level]) => `[${prop}:${level}]`);
@@ -365,11 +365,20 @@ function initializeAllTab() {
     Object.keys(dicsSet).forEach((suit) => {
       const opt4 = document.createElement("option");
       opt4.value = suit;
-      opt4.textContent = suit;
+      //const bonus = discInfo[dicsSet[suit]].split("\n")[0].replace("2-Pc:", "");
+      const bonus = window.equipSuit.filter(
+        (r) => r.id === (parseInt(dicsSet[suit], 10)*100),
+      );
+      const raw = bonus[0].primary_suit_propertys_property ?? "";
+      const id_prop = parseInt(raw.replace(/\[|\]/g, ""), 10);
+      //console.log(dicsSet[suit])
+      //console.log(bonus[0])
+      console.log(id_prop)
+      opt4.textContent = `${suit} ${id_to_prop[id_prop]}`;
       set4.appendChild(opt4);
       const opt2 = document.createElement("option");
       opt2.value = suit;
-      opt2.textContent = suit;
+      opt2.textContent = `${suit} ${id_to_prop[id_prop]}`;
       set2.appendChild(opt2);
     });
   }
@@ -496,26 +505,26 @@ function initializeUI() {
   loadTSVFiles().then(async () => {
     isDataLoaded = true;
     updateStats();
+    initializeTabs();
+
+    for (let i = 0; i < 6; i++) {
+        createDiscSelect(i);
+    }
+    createAvatarSelect();
+    createWeaponSelect();
+
+    document
+        .getElementById("generateBtn")
+        .addEventListener("click", generateDicsConf);
+    document.getElementById("copyBtn").addEventListener("click", copyToClipboard);
+
+    const smartToggle = document.getElementById("smartToggle");
+    if (smartToggle) {
+        smartToggle.addEventListener("change", updateAllTabVisibility);
+        updateAllTabVisibility();
+    }
   });
 
-  initializeTabs();
-
-  for (let i = 0; i < 6; i++) {
-    createDiscSelect(i);
-  }
-  createAvatarSelect();
-  createWeaponSelect();
-
-  document
-    .getElementById("generateBtn")
-    .addEventListener("click", generateDicsConf);
-  document.getElementById("copyBtn").addEventListener("click", copyToClipboard);
-
-  const smartToggle = document.getElementById("smartToggle");
-  if (smartToggle) {
-    smartToggle.addEventListener("change", updateAllTabVisibility);
-    updateAllTabVisibility();
-  }
 }
 
 document.addEventListener("DOMContentLoaded", initializeUI);

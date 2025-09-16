@@ -159,7 +159,7 @@ function createWeaponSelect() {
     const option = document.createElement("div");
     option.className =
       "p-2 hover:bg-gray-600 cursor-pointer flex items-center text-gray-100";
-    option.innerHTML = `<img src="${icon}" class="w-5 h-5 mr-2" loading="lazy" alt=""><span>${name}</span><span class="text-green-400">${sign}</span>`;
+    option.innerHTML = `<img src="${icon}" class="w-5 h-5 mr-2" loading="lazy" alt=""><span class="text-xs">${name}</span><span class="text-green-400 text-xs ml-auto">${sign}</span>`;
     option.dataset.value = id;
     option.dataset.icon = icon;
     option.dataset.textContent = name;

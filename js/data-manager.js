@@ -80,20 +80,20 @@ async function loadTSVFiles() {
       console.log(`Loaded ${file.name}, length: ${parsed.length}`);
       //console.log('First few avatarBattle entries:', parsed.slice(0, 3));
     });
+    fetch(
+        "https://raw.githubusercontent.com/Zebra2711/zebra2711.github.io/refs/heads/master/discInfo.json",
+      )
+        .then((res) => res.json())
+        .then((data) => {
+          discInfo = data;
+        })
+        .catch((err) => console.error("Failed to load disc info:", err));
+    
     await Promise.all(fetchPromises);
   } catch (error) {
     console.error("Error loading TSV files:", error);
     tsvFiles.forEach((file) => (window[file.target] = []));
   }
-
-  fetch(
-    "https://raw.githubusercontent.com/Zebra2711/zebra2711.github.io/refs/heads/master/discInfo.json",
-  )
-    .then((res) => res.json())
-    .then((data) => {
-      discInfo = data;
-    })
-    .catch((err) => console.error("Failed to load disc info:", err));
 }
 
 function parsePropertyList(value) {

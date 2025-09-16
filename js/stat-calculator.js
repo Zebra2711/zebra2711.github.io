@@ -406,7 +406,7 @@ class CharacterCalculator {
       else if (scaleProp === "Def") scaleValue = stats.def_.battle;
       const bonusValue = Math.floor((scaleValue * ratio) / 100);
       if (bonusProp === "SheerForce") stats.sheer_force.addBase(bonusValue);
-      else if (bonusProp === "Atk") stats.atk.addBase(bonusValue);
+      else if (bonusProp === "Atk") stats.atk.addDelta(bonusValue);
     }
   }
 

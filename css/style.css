@@ -33,7 +33,7 @@
 
 /* scrollbar dark theme */
 ::-webkit-scrollbar {
-    width: 8px;
+    width: 4px;
 }
 
 ::-webkit-scrollbar-track {
@@ -47,4 +47,30 @@
 
 ::-webkit-scrollbar-thumb:hover {
     background: #6b7280;
+}
+
+.custom-dropdown {
+  position: relative;
+  width: 200px; /* Adjust as needed */
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.custom-dropdown > div {
+  display: none; /* Hide options by default */
+}
+
+.custom-dropdown:hover > div {
+  display: block; /* Show options on hover */
+  position: absolute;
+  background: #fff;
+  width: 100%;
+  border: 1px solid #ccc;
+  z-index: 10;
+}
+
+.custom-dropdown > div:first-child {
+  display: flex; /* Always show the selected/default option */
+  padding: 8px;
 }
