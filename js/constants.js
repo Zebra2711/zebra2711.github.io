@@ -93,6 +93,7 @@ const DISC_MAIN_STAT_MAX_VALUES = {
   31703: 3000, // Ice DMG
   31803: 3000, // Electro DMG
   31903: 3000, // Ether DMG
+  12202: 1800, // Impact
 };
 
 const DISC_SUB_VALUES = {

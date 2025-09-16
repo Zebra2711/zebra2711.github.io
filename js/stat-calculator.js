@@ -144,10 +144,10 @@ class DiscCalculator {
   _propertyToStats(propId, value, stats) {
     const propName = PROPERTY_ID_TO_NAME[propId];
     if (!propName) {
-      //console.log(`    Property ID ${propId} not found in PROPERTY_ID_TO_NAME`);
+      console.log(`    Property ID ${propId} not found in PROPERTY_ID_TO_NAME`);
       return;
     }
-    //console.log(`    Mapping ${propId} (${propName}) = ${value}`);
+    console.log(`    Mapping ${propId} (${propName}) = ${value}`);
     const statMapping = {
       HpMaxBase: [stats.hp_max, "base"],
       HpMaxRatio: [stats.hp_max, "ratio"],
@@ -215,9 +215,9 @@ class DiscCalculator {
       else if (compType === "delta") statObj.addDelta(value);
       else if (compType === "growth") statObj.growth = value;
       else if (compType === "advance") statObj.advance = value;
-      //console.log(`      ${propName} ${compType}: ${oldValue} -> ${statObj[compType]}`);
+      console.log(`      ${propName} ${compType}: ${oldValue} -> ${statObj[compType]}`);
     } else {
-      //console.log(`    No mapping found for ${propName}`);
+      console.log(`    No mapping found for ${propName}`);
     }
   }
 }
@@ -402,8 +402,10 @@ class CharacterCalculator {
       const ratio =
         bonus.ratio[Math.min(coreLevel - 1, bonus.ratio.length - 1)];
       let scaleValue = 0;
-      if (scaleProp === "HpMax") scaleValue = stats.hp_max.battle;
-      else if (scaleProp === "Def") scaleValue = stats.def_.battle;
+      if (scaleProp === "HpMax")
+        scaleValue = stats.hp_max.battle;
+      else if (scaleProp === "Def")
+        scaleValue = stats.def_.battle;
       const bonusValue = Math.floor((scaleValue * ratio) / 100);
       if (bonusProp === "SheerForce") stats.sheer_force.addBase(bonusValue);
       else if (bonusProp === "Atk") stats.atk.addDelta(bonusValue);

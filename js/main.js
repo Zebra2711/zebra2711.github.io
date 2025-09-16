@@ -266,6 +266,7 @@ function autoApplyAllTabConfig() {
 
   // Calculate P and P_max
   const P = subProps.map((p) => counts[p] || 0);
+  console.log(P);
   const P_max = P.slice(0, 3).reduce((a, b) => a + b, 0);
 
   // Update totalSub inputs and allSubTotal
@@ -327,6 +328,8 @@ function autoApplyAllTabConfig() {
     // Set sub-properties
     const discSubProps = discSubProperties[slot].map(([prop]) => prop);
     const discSubLevels = discSubProperties[slot].map(([_, lvl]) => lvl);
+    console.log(discSubProps);
+    console.log(discSubLevels);
 
     // Update UI
     for (let i = 0; i < 4; i++) {
@@ -421,10 +424,10 @@ function initializeAllTab() {
       });
 
       // Apply presets only if no value is selected
-      if (!sel.value) {
-        if (index === 0) sel.value = "%CrR";
-        if (index === 1) sel.value = "%CrD";
-      }
+      // if (!sel.value) {
+      //   if (index === 0) sel.value = "%CrR";
+      //   if (index === 1) sel.value = "%CrD";
+      // }
 
       // Enforce sub-property uniqueness
       sel.addEventListener("change", () => {
